@@ -1773,9 +1773,9 @@
       <!-- Hero Banner V2 -->
       <section class="store-hero">
         <div class="hero-info">
-          <div class="hero-tag">🔥 Segar Setiap Hari • Pilih Level Pedas 1–4 Sesuai Selera</div>
-          <h2>Risol, Cireng &amp; Tahu Gejrot Mang Gacor</h2>
-          <p>Pilih menu favoritmu, atur level pedas mulai dari ringan hingga ekstra pedas, bayar DP aman via upload bukti transfer, dan pantau pesanan langsung.</p>
+          <div class="hero-tag">🔥 Bukan Tahu Doang • Kombinasi Risol, Tahu &amp; Cireng Gejrot!</div>
+          <h2>Tahu Gejrot + Risol &amp; Cireng Mang Gacor</h2>
+          <p>Biasanya tahu gejrot cuma tahu doang—di sini bisa pilih <strong>Mix Risol-Tahu-Cireng</strong> atau tambah ekstra Risol &amp; Cireng renyah dengan kuah gula aren ulek Level 1–4!</p>
         </div>
         <div class="hero-rating-box">
           <div class="hero-rating-score">
@@ -2037,8 +2037,9 @@
                 <div class="form-group">
                   <label class="form-label" for="menuCategoryInput">Kategori *</label>
                   <select id="menuCategoryInput" class="form-control" required>
-                    <option value="Gorengan / Gejrot">Gorengan / Gejrot</option>
+                    <option value="Mix Gejrot">Mix Gejrot (Risol-Tahu-Cireng)</option>
                     <option value="Tahu Gejrot">Tahu Gejrot</option>
+                    <option value="Gorengan / Gejrot">Gorengan / Gejrot</option>
                     <option value="Paket">Paket</option>
                     <option value="Minuman">Minuman</option>
                   </select>
@@ -2165,6 +2166,7 @@
     const CART_KEY = 'tahu_gejrot_cart';
     const MENU_SEED_KEY = 'tahu_gejrot_v2_seeded';
     const MENU_RC_SEED_KEY = 'tahu_gejrot_v2_rc_seeded';
+    const MENU_RTC_SEED_KEY = 'tahu_gejrot_v2_rtc_seeded';
     const ADMIN_SESSION_KEY = 'tahu_gejrot_admin_auth';
     const ADMIN_PIN = 'gejrot2026';
     const ADMIN_HASH = '#/admin-gejrottt';
@@ -2176,15 +2178,43 @@
       { code: 'Level 4', desc: 'Ekstra Pedas' }
     ];
 
+    const ISIAN_ADDONS = [
+      { name: 'Standar', price: 0 },
+      { name: '+ Ekstra Risol', price: 3000 },
+      { name: '+ Ekstra Tahu', price: 3000 },
+      { name: '+ Ekstra Cireng', price: 3000 }
+    ];
+
     const DP_PAYMENT_METHODS = ['QRIS', 'GoPay', 'OVO', 'DANA', 'ShopeePay'];
 
     const DEFAULT_MENUS = [
       {
+        id: 'MNU-MIX-RTC',
+        nama: 'Tahu Gejrot Mix (Risol-Tahu-Cireng)',
+        harga: 15000,
+        kategori: 'Mix Gejrot',
+        deskripsi: 'Menu andalan! Perpaduan Tahu Pong + Risol + Cireng renyah disiram kuah gula aren ulek dadakan.'
+      },
+      {
+        id: 'MNU-TAHU',
+        nama: 'Tahu Gejrot Original',
+        harga: 12000,
+        kategori: 'Tahu Gejrot',
+        deskripsi: 'Tahu pong hangat ulekan bawang merah, cabai rawit pilihan & kuah gula aren Cirebon.'
+      },
+      {
         id: 'MNU-RISOL',
-        nama: 'Risol',
+        nama: 'Risol Gejrot',
         harga: 10000,
         kategori: 'Gorengan / Gejrot',
         deskripsi: 'Risol renyah isi ragout gurih disiram kuah gejrot bawang cabai ulek segar.'
+      },
+      {
+        id: 'MNU-CIRENG',
+        nama: 'Cireng Gejrot',
+        harga: 10000,
+        kategori: 'Gorengan / Gejrot',
+        deskripsi: 'Cireng crispy kenyal di dalam, nikmat dicocol kuah asam pedas khas Mang Gacor.'
       },
       {
         id: 'MNU-RISOL-MAYO',
@@ -2194,39 +2224,11 @@
         deskripsi: 'Risol isi smoked beef, telur & mayo creamy dipadukan kuah asam pedas Mang Gacor.'
       },
       {
-        id: 'MNU-RISOL-BIHUN',
-        nama: 'Risol Bihun Pedas',
-        harga: 10000,
-        kategori: 'Gorengan / Gejrot',
-        deskripsi: 'Risol kampung isi bihun sayuran gurih dengan cocolan kuah gejrot ulek dadakan.'
-      },
-      {
-        id: 'MNU-CIRENG',
-        nama: 'Cireng',
-        harga: 10000,
-        kategori: 'Gorengan / Gejrot',
-        deskripsi: 'Cireng crispy kenyal di dalam, nikmat dicocol kuah asam pedas khas Mang Gacor.'
-      },
-      {
         id: 'MNU-CIRENG-AYAM',
-        nama: 'Cireng Isi Ayam Suwir',
+        nama: 'Cireng Isi Ayam Suwir Gejrot',
         harga: 13000,
         kategori: 'Gorengan / Gejrot',
         deskripsi: 'Cireng goreng renyah isi ayam suwir bumbu rempah pedas + siraman kuah gejrot.'
-      },
-      {
-        id: 'MNU-CIRENG-RUJAK',
-        nama: 'Cireng Bumbu Gejrot Spesial',
-        harga: 11000,
-        kategori: 'Gorengan / Gejrot',
-        deskripsi: 'Cireng kriuk porsi puas dengan kuah gula aren bawang merah & rawit ulek.'
-      },
-      {
-        id: 'MNU-TAHU',
-        nama: 'Tahu',
-        harga: 12000,
-        kategori: 'Tahu Gejrot',
-        deskripsi: 'Tahu pong hangat ulekan bawang merah, cabai rawit pilihan & kuah gula aren Cirebon.'
       }
     ];
 
@@ -2258,6 +2260,7 @@
           localStorage.setItem(DB_KEY, JSON.stringify(seed));
           localStorage.setItem(MENU_SEED_KEY, '1');
           localStorage.setItem(MENU_RC_SEED_KEY, '1');
+          localStorage.setItem(MENU_RTC_SEED_KEY, '1');
           return seed;
         }
         const parsed = JSON.parse(raw);
@@ -2269,9 +2272,16 @@
           localStorage.setItem(DB_KEY, JSON.stringify(parsed));
           localStorage.setItem(MENU_SEED_KEY, '1');
           localStorage.setItem(MENU_RC_SEED_KEY, '1');
-        } else if (!localStorage.getItem(MENU_RC_SEED_KEY)) {
+          localStorage.setItem(MENU_RTC_SEED_KEY, '1');
+        } else if (!localStorage.getItem(MENU_RTC_SEED_KEY)) {
           let changed = false;
-          DEFAULT_MENUS.forEach(item => {
+          const mixItem = DEFAULT_MENUS[0];
+          const hasMix = parsed.menus.some(m => m.id === mixItem.id || (m.nama || '').toLowerCase().includes('mix'));
+          if (!hasMix) {
+            parsed.menus.unshift({ ...mixItem, created_at: new Date().toISOString() });
+            changed = true;
+          }
+          DEFAULT_MENUS.slice(1).forEach(item => {
             const exists = parsed.menus.some(m => m.id === item.id || (m.nama || '').toLowerCase() === item.nama.toLowerCase());
             if (!exists) {
               parsed.menus.push({ ...item, created_at: new Date().toISOString() });
@@ -2279,6 +2289,7 @@
             }
           });
           localStorage.setItem(MENU_RC_SEED_KEY, '1');
+          localStorage.setItem(MENU_RTC_SEED_KEY, '1');
           if (changed) {
             localStorage.setItem(DB_KEY, JSON.stringify(parsed));
           }
@@ -2289,6 +2300,7 @@
         localStorage.setItem(DB_KEY, JSON.stringify(seed));
         localStorage.setItem(MENU_SEED_KEY, '1');
         localStorage.setItem(MENU_RC_SEED_KEY, '1');
+        localStorage.setItem(MENU_RTC_SEED_KEY, '1');
         return seed;
       }
     }
@@ -2516,6 +2528,24 @@
 
     function getMenuVisualMeta(menu) {
       const nameLower = (menu.nama || '').toLowerCase();
+      if (nameLower.includes('mix') || nameLower.includes('komplit') || menu.kategori === 'Mix Gejrot') {
+        return {
+          cls: 'visual-tahu',
+          svg: `
+            <svg width="118" height="88" viewBox="0 0 130 98" aria-hidden="true">
+              <ellipse cx="65" cy="76" rx="52" ry="15" fill="#0f766e"/>
+              <ellipse cx="65" cy="72" rx="49" ry="13" fill="#14b8a6"/>
+              <ellipse cx="65" cy="71" rx="41" ry="10" fill="#78350f"/>
+              <rect x="20" y="45" width="34" height="16" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="2" transform="rotate(-14 37 53)"/>
+              <ellipse cx="92" cy="54" rx="18" ry="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+              <rect x="52" y="42" width="22" height="20" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <rect x="64" y="51" width="19" height="17" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2" transform="rotate(8 73 59)"/>
+              <circle cx="57" cy="43" r="4" fill="#dc2626"/>
+              <circle cx="77" cy="47" r="3.5" fill="#16a34a"/>
+              <circle cx="46" cy="56" r="3.5" fill="#f3e8ff"/>
+            </svg>`
+        };
+      }
       if (nameLower.includes('risol')) {
         return {
           cls: '',
@@ -2599,7 +2629,7 @@
     // ==================== BUYER: MENU & INLINE SPICY LEVEL 1-4 ====================
     function ensureMenuDraft(menuId) {
       if (!menuDraft[menuId]) {
-        menuDraft[menuId] = { pedas: '', note: '', qty: 1 };
+        menuDraft[menuId] = { pedas: '', addon: 'Standar', note: '', qty: 1 };
       }
       return menuDraft[menuId];
     }
@@ -2607,6 +2637,12 @@
     function selectSpicyLevel(menuId, levelLabel) {
       const draft = ensureMenuDraft(menuId);
       draft.pedas = levelLabel;
+      renderBuyerMenus();
+    }
+
+    function selectIsianAddon(menuId, addonName) {
+      const draft = ensureMenuDraft(menuId);
+      draft.addon = addonName;
       renderBuyerMenus();
     }
 
@@ -2640,7 +2676,8 @@
           ${db.menus.map(menu => {
             const draft = ensureMenuDraft(menu.id);
             const visual = getMenuVisualMeta(menu);
-            const lineSubtotal = Number(menu.harga) * draft.qty;
+            const addonObj = ISIAN_ADDONS.find(a => a.name === draft.addon) || ISIAN_ADDONS[0];
+            const lineSubtotal = (Number(menu.harga) + addonObj.price) * draft.qty;
 
             return `
               <article class="menu-card">
@@ -2676,7 +2713,24 @@
                   </div>
 
                   <div>
-                    <label class="form-label" for="menuNote-${menu.id}" style="font-size:0.75rem;margin-bottom:4px;">Catatan Tambahan / Topping (Opsional)</label>
+                    <div class="spicy-label" style="margin-bottom:5px;">
+                      <span>Ekstra Isian Gejrot (Opsional)</span>
+                      <span style="color:var(--teal);">${escapeHtml(addonObj.name)}</span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      ${ISIAN_ADDONS.map(ad => `
+                        <button type="button"
+                          class="opt-pill ${draft.addon === ad.name ? 'selected' : ''}"
+                          style="padding:5px 9px;font-size:0.73rem;"
+                          onclick="selectIsianAddon('${menu.id}', '${escapeHtml(ad.name)}')">
+                          ${escapeHtml(ad.name)}${ad.price > 0 ? ' +' + formatRupiah(ad.price) : ''}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="form-label" for="menuNote-${menu.id}" style="font-size:0.75rem;margin-bottom:4px;">Catatan Tambahan (Opsional)</label>
                     <input id="menuNote-${menu.id}" type="text" class="menu-note-input"
                       value="${escapeHtml(draft.note)}"
                       oninput="setMenuNote('${menu.id}', this.value)"
@@ -2711,12 +2765,18 @@
       }
 
       const noteEl = document.getElementById(`menuNote-${menuId}`);
-      const catatan = (noteEl ? noteEl.value : draft.note).trim();
+      const rawNote = (noteEl ? noteEl.value : draft.note).trim();
+      const addonObj = ISIAN_ADDONS.find(a => a.name === draft.addon) || ISIAN_ADDONS[0];
+      const catatanParts = [];
+      if (addonObj.name !== 'Standar') catatanParts.push(addonObj.name);
+      if (rawNote) catatanParts.push(rawNote);
+      const catatan = catatanParts.join(' · ');
+
       const qty = draft.qty || 1;
-      const unitPrice = Number(menu.harga);
+      const unitPrice = Number(menu.harga) + addonObj.price;
 
       const existing = cart.find(c =>
-        c.menuId === menu.id && c.pedas === draft.pedas && (c.catatan || '') === catatan
+        c.menuId === menu.id && c.pedas === draft.pedas && (c.catatan || '') === catatan && Number(c.basePrice) === unitPrice
       );
 
       if (existing) {
@@ -2736,6 +2796,7 @@
 
       draft.qty = 1;
       draft.note = '';
+      draft.addon = 'Standar';
       saveCart();
       renderBuyerMenus();
       renderCart();
@@ -3538,15 +3599,16 @@
     }
 
     function restoreDefaultMenus() {
-      if (db.menus.length && !confirm('Reset daftar menu ke menu awal (Risol, Cireng & Tahu)?')) return;
+      if (db.menus.length && !confirm('Reset daftar menu ke menu awal (Mix Risol-Tahu-Cireng & varian)?')) return;
       db.menus = DEFAULT_MENUS.map(m => ({ ...m, created_at: new Date().toISOString() }));
       menuDraft = {};
       localStorage.setItem(MENU_SEED_KEY, '1');
       localStorage.setItem(MENU_RC_SEED_KEY, '1');
+      localStorage.setItem(MENU_RTC_SEED_KEY, '1');
       saveDb();
       resetMenuForm();
       renderAdminAll();
-      showToast('Daftar menu dipulihkan ke Risol, Cireng, dan Tahu.', 'success');
+      showToast('Daftar menu dipulihkan ke Mix Risol-Tahu-Cireng & varian.', 'success');
     }
 
     function renderSellerMenus() {
