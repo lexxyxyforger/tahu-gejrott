@@ -1963,7 +1963,7 @@
             <div class="panel">
               <div class="section-title" style="margin-bottom:12px;">
                 <span>Daftar Menu Tersimpan</span>
-                <span style="font-size:0.78rem;color:var(--slate-muted);font-weight:600;">Langsung tampil di halaman Pembeli</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultMenus()">↺ Muat Menu Default</button>
               </div>
               <div id="sellerMenuList"></div>
             </div>
@@ -2079,9 +2079,63 @@
 
     const DP_PAYMENT_METHODS = ['QRIS', 'GoPay', 'OVO', 'DANA', 'ShopeePay'];
 
-    function createEmptyDb() {
+    const MENU_SEED_KEY = 'tahu_gejrot_menus_seeded';
+
+    const DEFAULT_MENUS = [
+      {
+        id: 'MNU-DEFAULT-1',
+        nama: 'Tahu Gejrot Original',
+        harga: 10000,
+        kategori: 'Tahu',
+        deskripsi: '10 potong tahu pong renyah dengan kuah gula aren asam pedas ulekan bawang & cabai segar.'
+      },
+      {
+        id: 'MNU-DEFAULT-2',
+        nama: 'Tahu Gejrot Jumbo',
+        harga: 15000,
+        kategori: 'Tahu',
+        deskripsi: 'Porsi ekstra puas 16 potong tahu pong pilihan dengan bumbu ulek melimpah dan kuah kental.'
+      },
+      {
+        id: 'MNU-DEFAULT-3',
+        nama: 'Tahu Gejrot Spesial Bawang Kriuk',
+        harga: 13000,
+        kategori: 'Tahu',
+        deskripsi: '12 potong tahu pong hangat ditaburi bawang merah goreng renyah khas Cirebon.'
+      },
+      {
+        id: 'MNU-DEFAULT-4',
+        nama: 'Paket Kenyang + Es Teh',
+        harga: 18000,
+        kategori: 'Paket',
+        deskripsi: 'Tahu Gejrot porsi spesial 14 potong lengkap dengan 1 cup Es Teh Manis dingin.'
+      },
+      {
+        id: 'MNU-DEFAULT-5',
+        nama: 'Paket Rame-Rame (3 Porsi)',
+        harga: 28000,
+        kategori: 'Paket',
+        deskripsi: '3 porsi Tahu Gejrot Original dalam kemasan terpisah, cocok untuk makan bareng.'
+      },
+      {
+        id: 'MNU-DEFAULT-6',
+        nama: 'Es Teh Manis',
+        harga: 4000,
+        kategori: 'Minuman',
+        deskripsi: 'Teh melati seduh segar dengan gula asli dan es batu kristal penawar pedas.'
+      },
+      {
+        id: 'MNU-DEFAULT-7',
+        nama: 'Es Jeruk Peras Segar',
+        harga: 6000,
+        kategori: 'Minuman',
+        deskripsi: 'Perasan jeruk manis asli dingin, segar menemani sensasi pedas tahu gejrot.'
+      }
+    ];
+
+    function createInitialDb(withDefaultMenus = true) {
       return {
-        menus: [],
+        menus: withDefaultMenus ? DEFAULT_MENUS.map(m => ({ ...m, created_at: new Date().toISOString() })) : [],
         orders: [],
         reviews: []
       };
@@ -2103,19 +2157,26 @@
       try {
         const raw = localStorage.getItem(DB_KEY);
         if (!raw) {
-          const empty = createEmptyDb();
-          localStorage.setItem(DB_KEY, JSON.stringify(empty));
-          return empty;
+          const seed = createInitialDb(true);
+          localStorage.setItem(DB_KEY, JSON.stringify(seed));
+          localStorage.setItem(MENU_SEED_KEY, '1');
+          return seed;
         }
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.menus) || !Array.isArray(parsed.orders) || !Array.isArray(parsed.reviews)) {
           throw new Error('Invalid schema');
         }
+        if (parsed.menus.length === 0 && !localStorage.getItem(MENU_SEED_KEY)) {
+          parsed.menus = DEFAULT_MENUS.map(m => ({ ...m, created_at: new Date().toISOString() }));
+          localStorage.setItem(DB_KEY, JSON.stringify(parsed));
+          localStorage.setItem(MENU_SEED_KEY, '1');
+        }
         return parsed;
       } catch {
-        const empty = createEmptyDb();
-        localStorage.setItem(DB_KEY, JSON.stringify(empty));
-        return empty;
+        const seed = createInitialDb(true);
+        localStorage.setItem(DB_KEY, JSON.stringify(seed));
+        localStorage.setItem(MENU_SEED_KEY, '1');
+        return seed;
       }
     }
 
@@ -3708,20 +3769,37 @@
       document.getElementById('imageModalImg').src = '';
     }
 
+    function restoreDefaultMenus() {
+      if (db.menus.length && !confirm('Tambahkan menu default yang belum ada ke daftar menu?')) return;
+      let added = 0;
+      DEFAULT_MENUS.forEach(item => {
+        const exists = db.menus.some(m => m.nama.toLowerCase() === item.nama.toLowerCase());
+        if (!exists) {
+          db.menus.push({ ...item, created_at: new Date().toISOString() });
+          added++;
+        }
+      });
+      localStorage.setItem(MENU_SEED_KEY, '1');
+      saveDb();
+      renderAdminAll();
+      showToast(added > 0 ? `${added} menu default berhasil dimuat.` : 'Semua menu default sudah ada.', 'success');
+    }
+
     function clearAllStorageData() {
-      if (!confirm('Hapus seluruh data menu, pesanan, keranjang, dan ulasan dari localStorage?')) return;
-      db = createEmptyDb();
+      if (!confirm('Hapus seluruh data pesanan, keranjang, dan ulasan, lalu reset menu ke bawaan?')) return;
+      db = createInitialDb(true);
       cart = [];
       dpSession = null;
       customModalState = null;
       reviewDraft = {};
+      localStorage.setItem(MENU_SEED_KEY, '1');
       saveDb();
       saveCart();
       resetMenuForm();
       clearFinanceFilters();
       renderAdminAll();
       renderBuyerAll();
-      showToast('Seluruh data berhasil dikosongkan.', 'success');
+      showToast('Data transaksi dikosongkan & menu default dipulihkan.', 'success');
     }
 
     // ==================== INIT & EVENT LISTENERS ====================
