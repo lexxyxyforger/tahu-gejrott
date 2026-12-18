@@ -42,14 +42,32 @@
       padding: 0;
     }
 
+    html {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--cream);
       color: var(--slate);
       line-height: 1.55;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .container,
+    .buyer-grid > *,
+    .seller-menu-grid > *,
+    .admin-shell > *,
+    .admin-main,
+    .panel,
+    .order-card,
+    .review-card {
+      min-width: 0;
     }
 
     button, input, select, textarea {
@@ -1371,6 +1389,10 @@
       color: var(--slate-muted);
     }
 
+    .mobile-cart-bar {
+      display: none;
+    }
+
     @media (max-width: 960px) {
       .buyer-grid,
       .seller-menu-grid {
@@ -1389,11 +1411,17 @@
         position: static;
         height: auto;
         padding: 14px 16px;
+        gap: 12px;
       }
       .admin-nav {
         flex-direction: row;
         overflow-x: auto;
         padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .admin-nav::-webkit-scrollbar {
+        display: none;
       }
       .admin-nav-btn {
         white-space: nowrap;
@@ -1401,11 +1429,39 @@
       }
       .admin-sidebar-footer {
         flex-direction: row;
+        flex-wrap: wrap;
         justify-content: space-between;
+      }
+      .admin-sidebar-footer .btn {
+        flex: 1 1 160px;
+      }
+      .mobile-cart-bar {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 60;
+        background: var(--slate);
+        color: var(--white);
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
       }
     }
 
     @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+      }
+      .container {
+        padding: 16px 14px 86px;
+      }
       .menu-grid,
       .reviews-grid {
         grid-template-columns: 1fr;
@@ -1416,19 +1472,166 @@
       .brand-text p {
         display: none;
       }
+      .brand-text h1 {
+        font-size: 0.98rem;
+      }
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+      }
       .nav-link-btn,
       .nav-cart-btn {
-        padding: 7px 11px;
+        padding: 8px 12px;
         font-size: 0.78rem;
+        min-height: 38px;
       }
       .store-hero {
-        padding: 20px;
+        padding: 18px;
+        border-radius: 16px;
+        gap: 14px;
       }
       .hero-info h2 {
-        font-size: 1.4rem;
+        font-size: 1.32rem;
+      }
+      .hero-rating-box {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 12px 16px;
+      }
+      .hero-rating-sub {
+        margin-top: 0;
+      }
+      .sub-tabs,
+      #sellerOrderFilters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sub-tabs::-webkit-scrollbar,
+      #sellerOrderFilters::-webkit-scrollbar {
+        display: none;
+      }
+      .sub-tab-btn,
+      #sellerOrderFilters .opt-pill {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .panel,
+      .order-card,
+      .review-card {
+        padding: 14px;
+      }
+      .form-control {
+        font-size: 16px;
+      }
+      .order-finance-strip {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .order-actions {
+        justify-content: stretch;
+      }
+      .order-actions .btn {
+        flex: 1 1 100%;
+      }
+      .seller-menu-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .seller-menu-item > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .filter-bar > div,
+      .filter-bar > button {
+        flex: 1 1 100%;
+      }
+      .table-wrap {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow-x: visible;
+      }
+      .table-wrap table,
+      .table-wrap thead,
+      .table-wrap tbody,
+      .table-wrap th,
+      .table-wrap td,
+      .table-wrap tr {
+        display: block;
+        width: 100%;
+      }
+      .table-wrap thead {
+        display: none;
+      }
+      .table-wrap tr {
+        background: var(--white);
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-xs);
+      }
+      .table-wrap td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        text-align: right;
+      }
+      .table-wrap td:last-child {
+        border-bottom: none;
+      }
+      .table-wrap td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.76rem;
+        color: var(--slate-muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+      }
+      .modal-card {
+        border-radius: 18px 18px 14px 14px;
+        max-height: 90dvh;
+      }
+      .modal-body {
+        padding: 16px;
       }
       .admin-main {
-        padding: 16px;
+        padding: 14px;
+      }
+      .admin-login-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .topbar-inner {
+        justify-content: center;
+      }
+      .buyer-nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-link-btn,
+      .nav-cart-btn {
+        flex: 1;
+        justify-content: center;
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1591,6 +1794,17 @@
     <footer>
       © 2026 <strong>Tahu Gejrot Mang Gacor</strong> — Terima kasih telah memesan di kedai kami.
     </footer>
+
+    <!-- Floating Mobile Cart Bar -->
+    <div id="mobileCartBar" class="mobile-cart-bar hidden">
+      <div>
+        <div style="font-size:0.75rem;color:#cbd5e1;font-weight:600;"><span id="mobileCartQty">0</span> item di keranjang</div>
+        <div style="font-size:0.96rem;font-weight:800;color:#fbbf24;" id="mobileCartTotal">Rp0</div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openCartSection()">
+        🛒 Checkout ↓
+      </button>
+    </div>
   </div>
 
   <!-- ==================== HIDDEN ADMIN ROUTE (#/admin-gejrottt) ==================== -->
@@ -2167,6 +2381,7 @@
       document.getElementById('buyerTabOrders').classList.toggle('hidden', tab !== 'orders');
       document.getElementById('buyerTabReviews').classList.toggle('hidden', tab !== 'reviews');
       document.getElementById('navCheckOrdersBtn').classList.toggle('active', tab === 'orders');
+      updateMobileCartBar();
     }
 
     function openCartSection() {
@@ -2397,6 +2612,7 @@
 
       const totalQty = cart.reduce((s, i) => s + i.qty, 0);
       headerBadge.textContent = totalQty;
+      updateMobileCartBar();
 
       if (!cart.length) {
         container.innerHTML = `
@@ -2443,6 +2659,21 @@
       document.getElementById('cartDpText').textContent = formatRupiah(dp);
       document.getElementById('cartSisaText').textContent = formatRupiah(sisa);
       document.getElementById('btnDpAmount').textContent = formatRupiah(dp);
+      updateMobileCartBar();
+    }
+
+    function updateMobileCartBar() {
+      const bar = document.getElementById('mobileCartBar');
+      if (!bar) return;
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.subtotal, 0);
+      const shouldShow = currentRoute === 'buyer' && currentBuyerTab === 'catalog' && totalQty > 0;
+
+      bar.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        document.getElementById('mobileCartQty').textContent = totalQty;
+        document.getElementById('mobileCartTotal').textContent = formatRupiah(total);
+      }
     }
 
     function setDeliveryMethod(method) {
@@ -3362,18 +3593,20 @@
         const st = getStatusInfo(order);
         return `
           <tr>
-            <td><strong>#${escapeHtml(order.id)}</strong></td>
-            <td>${formatDateTime(order.created_at)}</td>
-            <td>${escapeHtml(order.nama)}</td>
-            <td>${escapeHtml(order.metode)}</td>
-            <td><strong>${formatRupiah(order.total)}</strong></td>
-            <td style="color:var(--teal);font-weight:700;">${formatRupiah(order.dp)}</td>
-            <td>${formatRupiah(order.sisa)}</td>
-            <td>
-              <div style="font-weight:700;font-size:0.78rem;">${escapeHtml(order.dp_method || '-')}</div>
-              <div style="font-size:0.73rem;color:var(--slate-muted);">${escapeHtml(getDpStatusText(order.status_dp))}</div>
+            <td data-label="ID Order"><strong>#${escapeHtml(order.id)}</strong></td>
+            <td data-label="Tanggal &amp; Jam">${formatDateTime(order.created_at)}</td>
+            <td data-label="Pembeli">${escapeHtml(order.nama)}</td>
+            <td data-label="Metode Ambil">${escapeHtml(order.metode)}</td>
+            <td data-label="Total Tagihan"><strong>${formatRupiah(order.total)}</strong></td>
+            <td data-label="DP" style="color:var(--teal);font-weight:700;">${formatRupiah(order.dp)}</td>
+            <td data-label="Sisa">${formatRupiah(order.sisa)}</td>
+            <td data-label="Metode &amp; Status DP">
+              <div>
+                <div style="font-weight:700;font-size:0.78rem;">${escapeHtml(order.dp_method || '-')}</div>
+                <div style="font-size:0.73rem;color:var(--slate-muted);">${escapeHtml(getDpStatusText(order.status_dp))}</div>
+              </div>
             </td>
-            <td><span class="status-badge ${st.cls}">${escapeHtml(st.label)}</span></td>
+            <td data-label="Status Pesanan"><span class="status-badge ${st.cls}">${escapeHtml(st.label)}</span></td>
           </tr>
         `;
       }).join('');
@@ -3413,8 +3646,8 @@
                 <label class="form-label" for="replyInput-${rev.id}">
                   ${rev.balasan ? '✏️ Edit Balasan Penjual' : '💬 Balas Ulasan Pembeli'}
                 </label>
-                <div style="display:flex;gap:8px;">
-                  <input id="replyInput-${rev.id}" type="text" class="form-control"
+                <div class="review-reply-row" style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="replyInput-${rev.id}" type="text" class="form-control" style="flex:1;min-width:180px;"
                     value="${escapeHtml(rev.balasan || '')}"
                     placeholder="Tulis balasan untuk pembeli..." required />
                   <button type="submit" class="btn btn-teal btn-sm" style="white-space:nowrap;">
